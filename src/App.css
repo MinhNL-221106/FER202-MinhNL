@@ -1,0 +1,214 @@
+:root {
+  --primary-color: #4a90e2;
+  --online-color: #2ecc71;
+  --offline-color: #e74c3c;
+  --transition-speed: 0.3s;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.light-mode {
+  background-color: #f5f7fa;
+  color: #333333;
+}
+.light-mode .profile-card {
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); 
+}
+
+.dark-mode {
+  background-color: #121212;
+  color: #f5f5f5;
+}
+.dark-mode .profile-card {
+  background-color: #1e1e1e;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 400px;
+  /* Rounded corners */
+  border-radius: 16px; 
+  padding: 30px;
+  text-align: center;
+  box-sizing: border-box;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed);
+}
+
+.profile-card:hover {
+  transform: translateY(-8px);
+}
+
+.light-mode .profile-card:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+.dark-mode .profile-card:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+
+.avatar-section {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px auto;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--primary-color);
+}
+
+.status-dot {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+}
+.dark-mode .status-dot {
+  border-color: #1e1e1e;
+}
+
+.dot-online { background-color: var(--online-color); }
+.dot-offline { background-color: var(--offline-color); }
+
+/* Typography */
+h2 {
+  margin: 10px 0;
+  font-size: 1.8rem;
+}
+p {
+  margin: 6px 0;
+  font-size: 1rem;
+}
+
+.text-online { color: var(--online-color); font-weight: bold; }
+.text-offline { color: var(--offline-color); font-weight: bold; }
+
+.hobbies-section {
+  margin: 20px 0;
+}
+
+.hobbies-section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.hobbies-section ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hobbies-section li {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+button:active {
+  transform: scale(0.95);
+}
+
+.theme-btn {
+  margin-bottom: 25px;
+  padding: 10px 20px;
+  background-color: rgba(128, 128, 128, 0.2);
+  color: inherit;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 25px;
+}
+
+.status-btn {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background-color: #e0e0e0;
+  color: #333;
+}
+.dark-mode .status-btn {
+  background-color: #3a3a3a;
+  color: #f5f5f5;
+}
+
+.likes-section {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #eeeeee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dark-mode .likes-section {
+  border-top-color: #333333;
+}
+
+.like-btn {
+  padding: 10px 20px;
+  background-color: #ff4757;
+  color: #ffffff;
+  box-shadow: 0 4px 6px rgba(255, 71, 87, 0.2);
+}
+.like-btn:hover {
+  background-color: #ff6b81;
+}
+
+@media (max-width: 480px) {
+  .profile-card {
+    padding: 20px;
+    border-radius: 12px;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+  
+  .avatar-section {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .likes-section {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
